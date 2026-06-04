@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERN Stack Snippet - Assignment 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .snippet-container {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .header h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .header p { font-size: 0.9rem; color: #ecf0f1; }
+        
+        .code-window {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 2rem;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        
+        /* Basic Syntax Highlighting simulation */
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .function { color: #dcdcaa; }
+        .variable { color: #9cdcfe; }
+        .comment { color: #6a9955; }
+        .number { color: #b5cea8; }
+        .operator { color: #d4d4d4; }
+    </style>
+</head>
+<body>
+
+    <div class="snippet-container">
+        <div class="header">
+            <h2>Full-Stack MERN Application</h2>
+            <p>Database (MongoDB) | Backend (Node.js/Express) | Frontend (React)</p>
+        </div>
+        
+        <div class="code-window">
+            <pre><code><span class="comment">/* =====================================================================
+ * 1. DATABASE (MongoDB) - Automated Data Lifecycle
+ * Shows advanced use of MongoDB TTL (Time-To-Live) indexes to 
+ * automatically delete expired shared file links from the database.
+ * ===================================================================== */</span>
+<span class="comment">// models/SharedLink.js</span>
+<span class="keyword">const</span> <span class="variable">mongoose</span> = <span class="function">require</span>(<span class="string">'mongoose'</span>);
+
+<span class="keyword">const</span> <span class="variable">sharedLinkSchema</span> = <span class="keyword">new</span> <span class="variable">mongoose</span>.<span class="variable">Schema</span>({
+    <span class="variable">fileId</span>: { <span class="variable">type</span>: <span class="variable">mongoose</span>.<span class="variable">Schema</span>.<span class="variable">Types</span>.<span class="variable">ObjectId</span>, <span class="variable">ref</span>: <span class="string">'UploadedFile'</span>, <span class="variable">required</span>: <span class="keyword">true</span> },
+    <span class="variable">token</span>: { <span class="variable">type</span>: <span class="variable">String</span>, <span class="variable">required</span>: <span class="keyword">true</span>, <span class="variable">unique</span>: <span class="keyword">true</span> },
+    <span class="comment">// The expiresAt field powers the TTL index</span>
+    <span class="variable">expiresAt</span>: { <span class="variable">type</span>: <span class="variable">Date</span>, <span class="variable">required</span>: <span class="keyword">true</span> }
+}, { <span class="variable">timestamps</span>: <span class="keyword">true</span> });
+
+<span class="comment">// MongoDB will automatically delete this document when the current time reaches 'expiresAt'</span>
+<span class="variable">sharedLinkSchema</span>.<span class="function">index</span>({ <span class="variable">expiresAt</span>: <span class="number">1</span> }, { <span class="variable">expireAfterSeconds</span>: <span class="number">0</span> });
+<span class="variable">module</span>.<span class="variable">exports</span> = <span class="variable">mongoose</span>.<span class="function">model</span>(<span class="string">'SharedLink'</span>, <span class="variable">sharedLinkSchema</span>);
+
+
+<span class="comment">/* =====================================================================
+ * 2. BACKEND (Node.js/Express) - Custom Gatekeeper Middleware
+ * Intercepts uploads to calculate user storage limits against their 
+ * dynamic subscription plan before saving files to the server.
+ * ===================================================================== */</span>
+<span class="comment">// middlewares/fileSizeValidation.js</span>
+<span class="keyword">const</span> <span class="variable">User</span> = <span class="function">require</span>(<span class="string">'../models/User'</span>);
+
+<span class="keyword">const</span> <span class="function">checkStorageLimit</span> = <span class="keyword">async</span> (<span class="variable">req</span>, <span class="variable">res</span>, <span class="variable">next</span>) => {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> <span class="variable">user</span> = <span class="keyword">await</span> <span class="variable">User</span>.<span class="function">findById</span>(<span class="variable">req</span>.<span class="variable">user</span>.<span class="variable">id</span>).<span class="function">populate</span>(<span class="string">'plan'</span>);
+        <span class="keyword">if</span> (!<span class="variable">req</span>.<span class="variable">file</span>) <span class="keyword">return</span> <span class="variable">res</span>.<span class="function">status</span>(<span class="number">400</span>).<span class="function">json</span>({ <span class="variable">message</span>: <span class="string">'No file uploaded'</span> });
+
+        <span class="comment">// Calculate if the new file will exceed their plan's maximum storage limit</span>
+        <span class="keyword">const</span> <span class="variable">fileSizeMB</span> = <span class="variable">req</span>.<span class="variable">file</span>.<span class="variable">size</span> / (<span class="number">1024</span> * <span class="number">1024</span>);
+        <span class="keyword">if</span> (<span class="variable">user</span>.<span class="variable">usedStorage</span> + <span class="variable">fileSizeMB</span> > <span class="variable">user</span>.<span class="variable">plan</span>.<span class="variable">storageSize</span>) {
+            <span class="keyword">return</span> <span class="variable">res</span>.<span class="function">status</span>(<span class="number">400</span>).<span class="function">json</span>({ <span class="variable">message</span>: <span class="string">'Storage limit exceeded. Please upgrade your plan.'</span> });
+        }
+        
+        <span class="function">next</span>(); <span class="comment">// Proceed if they have enough space</span>
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+        <span class="variable">res</span>.<span class="function">status</span>(<span class="number">500</span>).<span class="function">json</span>({ <span class="variable">message</span>: <span class="string">'Server error during storage validation'</span> });
+    }
+};
+<span class="variable">module</span>.<span class="variable">exports</span> = <span class="variable">checkStorageLimit</span>;
+
+
+<span class="comment">/* =====================================================================
+ * 3. FRONTEND (React) - Optimized Data Filtering
+ * Demonstrates high-performance UI rendering using React's useMemo hook
+ * to filter arrays without needless recalculations on every render.
+ * ===================================================================== */</span>
+<span class="comment">// components/FileList.jsx</span>
+<span class="keyword">import</span> <span class="variable">React</span>, { <span class="variable">useState</span>, <span class="variable">useMemo</span> } <span class="keyword">from</span> <span class="string">'react'</span>;
+
+<span class="keyword">const</span> <span class="function">FileList</span> = ({ <span class="variable">files</span> }) => {
+  <span class="keyword">const</span> [<span class="variable">searchQuery</span>, <span class="variable">setSearchQuery</span>] = <span class="function">useState</span>(<span class="string">''</span>);
+  <span class="keyword">const</span> [<span class="variable">filterType</span>, <span class="variable">setFilterType</span>] = <span class="function">useState</span>(<span class="string">'all'</span>); <span class="comment">// 'all', 'image', 'document', 'other'</span>
+
+  <span class="comment">// useMemo caches the results, optimizing performance</span>
+  <span class="keyword">const</span> <span class="variable">filteredFiles</span> = <span class="function">useMemo</span>(() => {
+    <span class="keyword">return</span> <span class="variable">files</span>.<span class="function">filter</span>(<span class="variable">f</span> => {
+      <span class="keyword">const</span> <span class="variable">matchesSearch</span> = <span class="variable">f</span>.<span class="variable">originalname</span>.<span class="function">toLowerCase</span>().<span class="function">includes</span>(<span class="variable">searchQuery</span>.<span class="function">toLowerCase</span>());
+      
+      <span class="keyword">let</span> <span class="variable">matchesFilter</span> = <span class="keyword">true</span>;
+      <span class="keyword">if</span> (<span class="variable">filterType</span> === <span class="string">'image'</span>) <span class="variable">matchesFilter</span> = <span class="variable">f</span>.<span class="variable">mimetype</span>?.<span class="function">startsWith</span>(<span class="string">'image/'</span>);
+      <span class="keyword">else</span> <span class="keyword">if</span> (<span class="variable">filterType</span> === <span class="string">'document'</span>) <span class="variable">matchesFilter</span> = <span class="variable">f</span>.<span class="variable">mimetype</span> === <span class="string">'application/pdf'</span>;
+      <span class="keyword">else</span> <span class="keyword">if</span> (<span class="variable">filterType</span> === <span class="string">'other'</span>) <span class="variable">matchesFilter</span> = !<span class="variable">f</span>.<span class="variable">mimetype</span>?.<span class="function">startsWith</span>(<span class="string">'image/'</span>) && <span class="variable">f</span>.<span class="variable">mimetype</span> !== <span class="string">'application/pdf'</span>;
+
+      <span class="keyword">return</span> <span class="variable">matchesSearch</span> && <span class="variable">matchesFilter</span>; <span class="comment">// Return files matching both conditions</span>
+    });
+  }, [<span class="variable">files</span>, <span class="variable">searchQuery</span>, <span class="variable">filterType</span>]);
+
+  <span class="keyword">return</span> (
+      &lt;<span class="variable">ul</span> <span class="variable">className</span>=<span class="string">"file-list"</span>&gt;
+        {<span class="variable">filteredFiles</span>.<span class="function">map</span>(<span class="variable">file</span> => (
+          &lt;<span class="variable">li</span> <span class="variable">key</span>={<span class="variable">file</span>.<span class="variable">_id</span>} <span class="variable">className</span>=<span class="string">"file-item"</span>&gt;
+            {<span class="variable">file</span>.<span class="variable">originalname</span>} ({(<span class="variable">file</span>.<span class="variable">size</span> / <span class="number">1024</span>).<span class="function">toFixed</span>(<span class="number">2</span>)} <span class="variable">KB</span>)
+          &lt;/<span class="variable">li</span>&gt;
+        ))}
+      &lt;/<span class="variable">ul</span>&gt;
+  );
+};
+</code></pre>
+        </div>
+    </div>
+
+</body>
+</html>

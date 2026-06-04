@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 2 - Web Technologies Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <div class="logo-area">
+                <img src="images/kle.webp" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>Niket Kumar</h1>
+                    <p>Semester IV | Dept. of CSE</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="assignments.html" class="active">Assignments</a></li>
+                <li><a href="project.html">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 80px; min-height: 80vh; background-color: #dbe9f4;">
+        <section class="section">
+            <div class="container">
+                <a href="assignments.html" class="btn btn-sm btn-outline mb-4" style="margin-bottom: 2rem; display: inline-block;">&larr; Back to Assignments</a>
+                
+                <div class="assignment-detail-card" style="border-left-color: #0056b3;">
+                    <h3 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; color: #222;">To-Do List Application (Evaluation 2)</h3>
+                    
+                    <h4>Description</h4>
+                    <p>The To-Do List Application is a dynamic web-based application developed to manage daily tasks efficiently. It allows users to add, view, update, and delete tasks in real time, enabling better organization and task tracking. The application ensures that user data persists even after page reloads through browser-based storage mechanisms.</p>
+
+                    <h4>Technologies Used</h4>
+                    <div style="margin-top: 0.5rem;">
+                        <span class="tech-pill">HTML</span>
+                        <span class="tech-pill">CSS</span>
+                        <span class="tech-pill">JavaScript</span>
+                    </div>
+
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Add, edit, and delete tasks dynamically</li>
+                        <li>Mark tasks as completed or pending</li>
+                        <li>Real-time updates using DOM manipulation</li>
+                        <li>Persistent task storage using browser local storage</li>
+                        <li>Simple and user-friendly interface</li>
+                    </ul>
+
+                    <h4>Challenges</h4>
+                    <p>One of the major challenges faced during the development process was the correct implementation of local storage logic to ensure data persistence across page reloads without causing synchronization bugs. Additionally, managing the state of individual DOM elements dynamically when marking tasks as completed or pending required careful event listener bindings.</p>
+
+                    <h4>Reflection</h4>
+                    <p>This project helped in developing a strong understanding of JavaScript DOM manipulation. It provided insights into how state and logic interact within a client-side application. The experience improved problem-solving abilities and enhanced confidence in designing structured, interactive, and maintainable frontend systems.</p>
+
+                    <div class="assignment-actions">
+                        <a href="code-snippets/assignment2.html" target="_blank" class="btn btn-sm btn-outline">Code Snippet</a>
+                        <a href="videos/assignment2_vid.mp4" target="_blank" class="btn btn-sm btn-primary">Demo Recording</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Niket Kumar Web Technologies Portfolio.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

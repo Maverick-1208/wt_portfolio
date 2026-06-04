@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnings and Assignments - Web Technologies Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .assignments-hub {
+            min-height: 80vh;
+            background-color: #dbe9f4; /* Light blue from screenshot */
+            padding-bottom: 4rem;
+        }
+        .banner {
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url('https://via.placeholder.com/1200x400/003366/ffffff?text=AI+Circuit+Background') center/cover;
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+            border-bottom: 5px solid #fff;
+        }
+        .banner h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Times New Roman', Times, serif; /* Matching the serif font in screenshot */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin: 0;
+            line-height: 1.2;
+        }
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+        .btn-assignment {
+            background-color: white;
+            color: #333;
+            border: 1px solid #999;
+            width: 400px;
+            max-width: 90%;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-assignment:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <div class="logo-area">
+                <img src="images/kle.webp" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>Niket Kumar</h1>
+                    <p>Semester IV | Dept. of CSE</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="assignments.html" class="active">Assignments</a></li>
+                <li><a href="project.html">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="assignments-hub" style="padding-top: 60px;">
+        <!-- Banner Section -->
+        <section class="banner">
+            <h1>Learnings<br>And Assignment</h1>
+        </section>
+
+        <!-- Buttons Section -->
+        <section class="container buttons-container">
+            <a href="assignment1.html" class="btn-assignment">Assignment 1</a>
+            <a href="assignment2.html" class="btn-assignment">Assignment 2</a>
+            <a href="assignment3.html" class="btn-assignment">Assignment 3</a>
+            <a href="assignment4.html" class="btn-assignment">Assignment 4</a>
+            <a href="assignment5.html" class="btn-assignment">Assignment 5</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Niket Kumar. Web Technologies Portfolio.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

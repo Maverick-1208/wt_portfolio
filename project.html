@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project - Web Technologies Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header id="header">
+        <nav class="container">
+            <div class="logo-area">
+                <img src="images/kle.webp" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>Niket Kumar</h1>
+                    <p>Semester IV | Dept. of CSE</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+
+                <li><a href="assignments.html">Assignments</a></li>
+                <li><a href="project.html" class="active">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 80px; min-height: 80vh;">
+        <!-- INTEGRATED PROJECT SECTION -->
+        <section id="project" class="section">
+            <div class="container">
+                <h2 class="section-title">Integrated Course Project</h2>
+                <div class="project-wrapper">
+                    
+                    <div class="project-tabs">
+                        <button class="tab-btn active" data-target="team">A. Team</button>
+                        <button class="tab-btn" data-target="details">B. Details</button>
+                        <button class="tab-btn" data-target="analysis">C. Analysis</button>
+                        <button class="tab-btn" data-target="design">D. Design</button>
+                        <button class="tab-btn" data-target="implementation">E. Implementation</button>
+                        <button class="tab-btn" data-target="testing">F. Testing</button>
+                        <button class="tab-btn" data-target="devops">G. DevOps</button>
+                        <button class="tab-btn" data-target="reflection">H. Reflection</button>
+                    </div>
+
+                    <div class="project-content card">
+                        <!-- Tab A -->
+                        <div class="tab-pane active" id="team">
+                            <h3 style="text-align: center; margin-bottom: 0.5rem;">Team Details</h3>
+                            <p style="text-align: center; margin-bottom: 2rem; color: #555; font-weight: 500;">Sem: 4 &nbsp;|&nbsp; Div: C &nbsp;|&nbsp; Team No: 2</p>
+                            <div class="team-grid">
+                                <div class="team-member">
+                                    <h4>Indra Bhadoria</h4>
+                                    <p style="margin-bottom: 0;">USN: 01FE24BCS224</p>
+                                    <p style="font-size: 0.9rem; color: #777;">Roll No: 348</p>
+                                </div>
+                                <div class="team-member">
+                                    <h4>Vaishnavi Achari</h4>
+                                    <p style="margin-bottom: 0;">USN: 01FE23BCS213</p>
+                                    <p style="font-size: 0.9rem; color: #777;">Roll No: 339</p>
+                                </div>
+                                <div class="team-member">
+                                    <h4>Vihaan Unkal</h4>
+                                    <p style="margin-bottom: 0;">USN: 01FE23BCS243</p>
+                                    <p style="font-size: 0.9rem; color: #777;">Roll No: 366</p>
+                                </div>
+                                <div class="team-member">
+                                    <h4>Shreyansh Gupta</h4>
+                                    <p style="margin-bottom: 0;">USN: 01FE23BCS230</p>
+                                    <p style="font-size: 0.9rem; color: #777;">Roll No: 354</p>
+                                </div>
+                                <div class="team-member">
+                                    <h4>Ruthvi G Darbar</h4>
+                                    <p style="margin-bottom: 0;">USN: 01FE23BCS246</p>
+                                    <p style="font-size: 0.9rem; color: #777;">Roll No: 368</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab B -->
+                        <div class="tab-pane" id="details">
+                            <h3 style="text-align: center; margin-bottom: 2rem;">Project Details</h3>
+                            
+                            <h4>Project Title</h4>
+                            <p style="font-weight: 500; font-size: 1.1rem; color: #333; margin-bottom: 1.5rem;">A Web-Based Retail Management and Order Processing System</p>
+                            
+                            <h4>Problem Statement</h4>
+                            <p style="margin-bottom: 1.5rem;">Design and develop a web application for <em>SC Unkal Oil Mart</em> to overcome the limitations of its current manual system. Currently, inventory management, billing, and customer credit tracking are time-consuming and highly prone to human error. Furthermore, the absence of a digital footprint severely restricts the shop's ability to reach a wider customer base and remain competitive against modern e-commerce alternatives. This project aims to create an intuitive, user-friendly retail management and e-commerce system that streamlines daily internal operations while simultaneously enabling online product browsing, ordering, and home delivery—ultimately helping the business operate more efficiently and scale in today's digital environment.</p>
+
+                            <h4>Objectives</h4>
+                            <ul class="req-list" style="margin-bottom: 1.5rem;">
+                                <li>To significantly simplify daily shop activities such as inventory management and automated billing, allowing the shopkeeper to save valuable time and focus on customer satisfaction rather than manual paperwork.</li>
+                                <li>To minimize discrepancies and errors that naturally occur with manual record-keeping, particularly in tracking real-time stock levels and maintaining accurate customer credit ledgers.</li>
+                                <li>To provide customers with a seamless, easy-to-use online platform where they can effortlessly browse the product catalog and place orders remotely, eliminating the need to physically visit the storefront for every purchase.</li>
+                            </ul>
+
+                            <h4>Target Users</h4>
+                            <p style="margin-bottom: 1.5rem;">The primary users are small-to-medium retail merchants and local store owners who wish to digitally transform their operations, manage inventory seamlessly, and track sales without requiring extensive technical knowledge. The secondary users are the local consumer base seeking the convenience of ordering essential goods online.</p>
+
+                            <h4>Technologies Used</h4>
+                            <div style="margin-top: 0.5rem;">
+                                <span class="tech-pill">MongoDB</span>
+                                <span class="tech-pill">Express.js</span>
+                                <span class="tech-pill">React</span>
+                                <span class="tech-pill">Node.js</span>
+                            </div>
+                        </div>
+
+                        <!-- Tab C -->
+                        <div class="tab-pane" id="analysis">
+                            <h3 style="text-align: center; margin-bottom: 2rem;">Problem Analysis & Requirements</h3>
+                            
+                            <h4>Functional Requirements</h4>
+                            <p style="margin-bottom: 1rem; color: #555;">Functional requirements define the core capabilities and specific behavioural functions which the system must execute.</p>
+                            <ul class="req-list" style="margin-bottom: 2rem;">
+                                <li><strong>User Registration & Login:</strong> The system shall allow both customers and the shop owner to create accounts and log in securely.</li>
+                                <li><strong>View Products:</strong> Customers shall be able to easily browse available products along with their price and basic details.</li>
+                                <li><strong>Product Information:</strong> Customers shall be able to see detailed information about each product, including availability.</li>
+                                <li><strong>Manage Inventory:</strong> The shop owner shall be able to add new products, update existing ones, and keep track of stock levels.</li>
+                                <li><strong>Place Orders:</strong> The system shall allow customers to add items to a cart and place orders easily.</li>
+                                <li><strong>Manage Orders:</strong> The system shall allow the shop owner to view and manage customer orders and delivery details.</li>
+                                <li><strong>Admin Control:</strong> The system shall allow the shop owner to manage products, pricing, orders, and overall system operations.</li>
+                            </ul>
+
+                            <h4>Non-Functional Requirements</h4>
+                            <p style="margin-bottom: 1rem; color: #555;">Non-functional requirements specify the criteria used to judge the operation of a system rather than specific behaviours.</p>
+                            <ul class="req-list" style="margin-bottom: 2.5rem;">
+                                <li><strong>Availability and Reliability:</strong> The distributed system must maintain high availability, achieved by hosting decoupled components across Vercel (Frontend), Render (Backend), and MongoDB Atlas (Cloud Database Cluster), ensuring independence.</li>
+                            </ul>
+
+                            <h4 style="margin-bottom: 1rem;">User Stories (Sprints)</h4>
+                            
+                            <h5 style="color: #176087; margin-bottom: 0.5rem; font-size: 1.1rem;">Sprint 1</h5>
+                            <div style="overflow-x: auto;">
+                                <table class="sprint-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>User Story</th>
+                                            <th>Story Points</th>
+                                            <th>Acceptance Criteria</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>US 01</td>
+                                            <td>As a Shop Owner, I want to register and log in securely, so that I can safely access my shop data.</td>
+                                            <td>5 SP</td>
+                                            <td><ul><li>Valid login/logout.</li><li>Error on wrong credentials.</li><li>Session maintained.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 02</td>
+                                            <td>As a Shop Owner, I want to add new products with price and quantity, so that I can digitize my inventory instead of writing in notebooks.</td>
+                                            <td>5 SP</td>
+                                            <td><ul><li>Product added successfully.</li><li>Fields validated.</li><li>Visible in product list instantly.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 03</td>
+                                            <td>As a Shop Owner, I want to update stock easily, so that I can quickly reflect daily sales and new stock arrivals.</td>
+                                            <td>3 SP</td>
+                                            <td><ul><li>Stock editable.</li><li>Changes saved correctly.</li><li>No negative stock allowed.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 04</td>
+                                            <td>As a Shop Owner, I want to view current inventory list, so that I can quickly check available items when customers ask.</td>
+                                            <td>3 SP</td>
+                                            <td><ul><li>List shows name, price, stock.</li><li>Loads quickly.</li><li>Accurate data display.</li></ul></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5 style="color: #176087; margin-bottom: 0.5rem; font-size: 1.1rem; margin-top: 1rem;">Sprint 2</h5>
+                            <div style="overflow-x: auto;">
+                                <table class="sprint-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>User Story</th>
+                                            <th>Story Points</th>
+                                            <th>Acceptance Criteria</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>US 06</td>
+                                            <td>As a Customer, I want to register and log in, so that I can place and track orders.</td>
+                                            <td>5 SP</td>
+                                            <td><ul><li>Easy signup/login.</li><li>Validation for inputs.</li><li>Session maintained.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 07</td>
+                                            <td>As a Customer, I want to browse available products, so that I can see what items the shop has.</td>
+                                            <td>3 SP</td>
+                                            <td><ul><li>Product list visible.</li><li>Shows price & availability.</li><li>Loads under 2 seconds.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 08</td>
+                                            <td>As a Customer, I want to view product details, so that I can decide what to buy.</td>
+                                            <td>3 SP</td>
+                                            <td><ul><li>Shows description, price, stock.</li><li>Clear UI.</li><li>Out-of-stock indicated.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 09</td>
+                                            <td>As a Customer, I want to add items to cart, so that I can select multiple products easily.</td>
+                                            <td>5 SP</td>
+                                            <td><ul><li>Add/remove items.</li><li>Quantity update works.</li><li>Total calculated correctly.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 10</td>
+                                            <td>As a Customer, I want to place orders online, so that I can shop from home.</td>
+                                            <td>8 SP</td>
+                                            <td><ul><li>Order placed successfully.</li><li>Confirmation shown.</li><li>Order saved in DB.</li></ul></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5 style="color: #176087; margin-bottom: 0.5rem; font-size: 1.1rem; margin-top: 1rem;">Sprint 3</h5>
+                            <div style="overflow-x: auto;">
+                                <table class="sprint-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>User Story</th>
+                                            <th>Story Points</th>
+                                            <th>Acceptance Criteria</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>US 11</td>
+                                            <td>As a Shop Owner, I want to view and manage incoming orders, so that I can prepare items and handle delivery efficiently.</td>
+                                            <td>5 SP</td>
+                                            <td><ul><li>Order list displayed.</li><li>Status update (Pending/Delivered).</li><li>No missing data.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 12</td>
+                                            <td>As a Customer, I want to view my order history, so that I can reorder items easily.</td>
+                                            <td>3 SP</td>
+                                            <td><ul><li>Past orders visible.</li><li>Shows details & status.</li><li>Loads quickly.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 13</td>
+                                            <td>As a Shop Owner, I want to receive low stock alerts, so that I never run out of frequently bought items.</td>
+                                            <td>5 SP</td>
+                                            <td><ul><li>Alerts for low stock.</li><li>Threshold configurable.</li><li>Accurate notifications.</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>US 14</td>
+                                            <td>As a Shop Owner, I want to view a dashboard of sales and activity, so that I can supervise business performance.</td>
+                                            <td>3 SP</td>
+                                            <td><ul><li>Dashboard shows sales, orders, stock.</li><li>Clean UI.</li><li>No broken sections.</li></ul></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h4 style="margin-top: 2rem;">System Diagrams & Interaction</h4>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+                                <div>
+                                    <h5 style="margin-bottom: 0.5rem; color: #555;">Use Case Diagram</h5>
+                                    <img src="images/use-case.png" alt="Use Case Diagram" style="max-width: 100%; border-radius: 8px; border: 1px solid #ddd; padding: 0.5rem;">
+                                </div>
+                                <div>
+                                    <h5 style="margin-bottom: 0.5rem; color: #555;">Client Interaction Session</h5>
+                                    <img src="images/client-interaction.png" alt="Client Interaction" style="max-width: 100%; border-radius: 8px; border: 1px solid #ddd; padding: 0.5rem;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab D -->
+                        <div class="tab-pane" id="design">
+                            <h3 style="text-align: center; margin-bottom: 1rem;">System Design & Architecture</h3>
+                            <p style="text-align: center; margin-bottom: 2rem; color: #555; max-width: 600px; margin-left: auto; margin-right: auto;">Visual representations modeling the system's structural layout, boundaries, object interactions, and state transitions.</p>
+
+                            <div class="design-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+                                <div class="design-card" style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #fff;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #176087; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; display: inline-block;">Architecture Diagram</h4>
+                                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; line-height: 1.5; margin-top: 0.5rem;">Illustrates the high-level decoupled structure of the system, showing how the React frontend interacts with the Node.js backend API and the MongoDB cloud database.</p>
+                                    <img src="images/achitecture.png" alt="Architecture Diagram" style="max-width: 100%; border-radius: 4px; display: block; margin: 0 auto;">
+                                </div>
+
+                                <div class="design-card" style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #fff;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #176087; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; display: inline-block;">Context Model</h4>
+                                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; line-height: 1.5; margin-top: 0.5rem;">Defines the boundaries of the retail management system, depicting how external entities like Customers and the Shop Owner interact with the core application.</p>
+                                    <img src="images/context.png" alt="Context Model" style="max-width: 100%; border-radius: 4px; display: block; margin: 0 auto;">
+                                </div>
+
+                                <div class="design-card" style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #fff;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #176087; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; display: inline-block;">Sequence Diagram</h4>
+                                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; line-height: 1.5; margin-top: 0.5rem;">Details the chronological flow of messages and interactions between objects, such as the exact process of a user placing an order from the cart to the database.</p>
+                                    <img src="images/sequence.png" alt="Sequence Diagram" style="max-width: 100%; border-radius: 4px; display: block; margin: 0 auto;">
+                                </div>
+
+                                <div class="design-card" style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #fff;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #176087; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; display: inline-block;">State Diagram</h4>
+                                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; line-height: 1.5; margin-top: 0.5rem;">Shows the various states an order or system component can be in (e.g., Pending, Delivered) and the transitions triggered by specific events.</p>
+                                    <img src="images/state.png" alt="State Diagram" style="max-width: 100%; border-radius: 4px; display: block; margin: 0 auto;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab E -->
+                        <div class="tab-pane" id="implementation">
+                            <h3 style="text-align: center; margin-bottom: 2rem;">Implementation & Interfaces</h3>
+                            
+                            <!-- Customer Interface -->
+                            <h4 style="color: #176087; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">1. Customer Interface</h4>
+                            <p style="margin-bottom: 1.5rem; color: #555;">The customer-facing application is designed for simplicity, allowing users to effortlessly browse products, manage their cart, and track past orders.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                                <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background: #fff;">
+                                    <img src="images/cartsection.png" alt="Cart Section" style="max-width: 100%; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #ddd;">
+                                    <h5 style="margin-bottom: 0.5rem; color: #333;">Cart Management</h5>
+                                    <p style="font-size: 0.85rem; color: #666; margin: 0;">Allows users to review selected items, adjust quantities, and proceed to checkout securely.</p>
+                                </div>
+                                <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background: #fff;">
+                                    <img src="images/userorderhistory.png" alt="User Order History" style="max-width: 100%; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #ddd;">
+                                    <h5 style="margin-bottom: 0.5rem; color: #333;">Order History</h5>
+                                    <p style="font-size: 0.85rem; color: #666; margin: 0;">Provides a clear view of past and active orders so customers can track their purchases easily.</p>
+                                </div>
+                                <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background: #fff;">
+                                    <img src="images/userprofile.png" alt="User Profile" style="max-width: 100%; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #ddd;">
+                                    <h5 style="margin-bottom: 0.5rem; color: #333;">User Profile</h5>
+                                    <p style="font-size: 0.85rem; color: #666; margin: 0;">Manages account details, shipping addresses, and personalization for a tailored experience.</p>
+                                </div>
+                            </div>
+
+                            <!-- Admin Interface -->
+                            <h4 style="color: #176087; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">2. Admin Interface</h4>
+                            <p style="margin-bottom: 1.5rem; color: #555;">The shop owner's portal provides comprehensive tools to oversee daily operations, manage stock levels, and fulfill orders efficiently.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                                <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background: #fff;">
+                                    <img src="images/admindashboard.png" alt="Admin Dashboard" style="max-width: 100%; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #ddd;">
+                                    <h5 style="margin-bottom: 0.5rem; color: #333;">Admin Dashboard</h5>
+                                    <p style="font-size: 0.85rem; color: #666; margin: 0;">A centralized hub showing key business metrics, sales overviews, and low-stock alerts.</p>
+                                </div>
+                                <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background: #fff;">
+                                    <img src="images/orderhistory.png" alt="Admin Order History" style="max-width: 100%; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #ddd;">
+                                    <h5 style="margin-bottom: 0.5rem; color: #333;">Order Management</h5>
+                                    <p style="font-size: 0.85rem; color: #666; margin: 0;">Allows the merchant to review incoming orders and update their delivery statuses.</p>
+                                </div>
+                                <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background: #fff;">
+                                    <img src="images/newproductadd.png" alt="Add New Product" style="max-width: 100%; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #ddd;">
+                                    <h5 style="margin-bottom: 0.5rem; color: #333;">Add Product</h5>
+                                    <p style="font-size: 0.85rem; color: #666; margin: 0;">A streamlined form for digitizing new inventory with prices, categories, and descriptions.</p>
+                                </div>
+                                <div style="border: 1px solid #eaeaea; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background: #fff;">
+                                    <img src="images/modifyproductinfo.png" alt="Modify Product" style="max-width: 100%; border-radius: 4px; margin-bottom: 1rem; border: 1px solid #ddd;">
+                                    <h5 style="margin-bottom: 0.5rem; color: #333;">Modify Inventory</h5>
+                                    <p style="font-size: 0.85rem; color: #666; margin: 0;">Quick tools to update product availability, edit pricing, or correct item details instantly.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab F -->
+                        <div class="tab-pane" id="testing">
+                            <h3 style="text-align: center; margin-bottom: 2rem;">Software Testing & Validation</h3>
+                            <p style="text-align: center; margin-bottom: 2rem; color: #555; max-width: 700px; margin-left: auto; margin-right: auto;">Comprehensive manual test cases verifying the core functionality of the retail management system.</p>
+
+                            <div style="overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); border: 1px solid #eaeaea;">
+                                <table class="sprint-table" style="margin-bottom: 0;">
+                                    <thead>
+                                        <tr>
+                                            <th>Test_ID</th>
+                                            <th>Test Case Name</th>
+                                            <th>Input</th>
+                                            <th>Output</th>
+                                            <th>Expected Output</th>
+                                            <th>Actual Output</th>
+                                            <th>Remark</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>TC001</td><td>Open Website</td><td>Open URL</td><td>Home Page</td><td>Website should open successfully</td><td>Home page displayed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC002</td><td>Customer Login</td><td>Valid email & password</td><td>Customer Dashboard</td><td>Customer should login successfully</td><td>Dashboard displayed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC003</td><td>Invalid Login</td><td>Invalid credentials</td><td>Error Message</td><td>Error message should be displayed</td><td>Error displayed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC004</td><td>View Products</td><td>Click Products</td><td>Product List</td><td>Products should be displayed</td><td>Products displayed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC005</td><td>Search/Filter Products</td><td>Enter product/filter</td><td>Filtered Products</td><td>Relevant products should be shown</td><td>Products filtered</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC006</td><td>Add to Wishlist</td><td>Click Add to Wishlist</td><td>Wishlist Updated</td><td>Product should be added to wishlist</td><td>Added successfully</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC007</td><td>Add to Cart</td><td>Click Add to Cart</td><td>Cart Updated</td><td>Product should be added to cart</td><td>Added successfully</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC008</td><td>Place Order</td><td>Click Place Order</td><td>Order Created</td><td>Order should be created successfully</td><td>Order created</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC009</td><td>UPI Payment Success</td><td>Valid UPI Transaction</td><td>Payment Success</td><td>Order should be confirmed</td><td>Order confirmed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC010</td><td>UPI Payment Failure</td><td>Invalid/Failed Transaction</td><td>Payment Failed</td><td>Retry option should be displayed</td><td>Retry option shown</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC011</td><td>Cash on Pickup</td><td>Select Cash Payment</td><td>Order Placed</td><td>Order should be placed successfully</td><td>Order placed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC012</td><td>Track Order</td><td>Enter Order ID</td><td>Order Status</td><td>Current status should be displayed</td><td>Status displayed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC013</td><td>Admin Manage Products</td><td>Add/Update/Delete Product</td><td>Product Modified</td><td>Product details should be updated</td><td>Updated successfully</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC014</td><td>Update Stock & Low Stock Alert</td><td>Stock below threshold</td><td>Alert Notification</td><td>Low stock alert should be generated</td><td>Alert generated</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                        <tr><td>TC015</td><td>View Sales Report</td><td>Click Sales Report</td><td>Sales Report</td><td>Report should be displayed</td><td>Report displayed</td><td><span style="color: #2e7d32; font-weight: 500;">Pass</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Tab G -->
+                        <div class="tab-pane" id="devops">
+                            <h3 style="text-align: center; margin-bottom: 2rem;">DevOps Fundamentals Badge</h3>
+                            
+                            <div class="cert-area" style="text-align: center; max-width: 600px; margin: 0 auto; padding: 2rem; border: 1px solid #eaeaea; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); background: #fff;">
+                                <img src="images/badge.png.png" alt="IBM DevOps Badge" style="max-width: 250px; margin-bottom: 1.5rem; display: block; margin-left: auto; margin-right: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));">
+                                
+                                <div>
+                                    <h4 style="color: #176087; margin-bottom: 0.5rem;">Basic DevOps by IBM (edX)</h4>
+                                    <p style="color: #555; line-height: 1.6; font-size: 0.95rem; margin-bottom: 0;">Successfully completed a comprehensive introductory course on DevOps methodologies provided by IBM via edX. This course laid the foundation for understanding agile practices, continuous integration, continuous delivery (CI/CD), and the cultural shifts necessary for effective modern software development.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab H -->
+                        <div class="tab-pane" id="reflection">
+                            <div style="max-width: 800px; margin: 0 auto;">
+                                <div style="text-align: center; margin-bottom: 3rem;">
+                                    <h3 style="margin-bottom: 1rem;">Live Project</h3>
+                                    <a href="https://scunkal-store.vercel.app/" target="_blank" style="display: inline-block; padding: 0.8rem 2rem; background-color: #176087; color: #fff; text-decoration: none; border-radius: 50px; font-weight: 500; font-size: 1.1rem; box-shadow: 0 4px 6px rgba(23, 96, 135, 0.2); transition: all 0.3s ease;">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" style="margin-right: 0.5rem;"></i> Visit SC Unkal Oil Mart
+                                    </a>
+                                </div>
+
+                                <h3 style="margin-bottom: 1.5rem; color: #176087; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">Final Reflection</h3>
+                                <div style="background: #fff; padding: 2rem; border-radius: 8px; border: 1px solid #eaeaea; box-shadow: 0 2px 4px rgba(0,0,0,0.02); margin-bottom: 3rem;">
+                                    <p style="color: #444; line-height: 1.7; margin-bottom: 1.5rem; font-size: 1.05rem;">The biggest technical leap in this project was transitioning from basic static pages to building a dynamic, state-driven application using the <strong>MERN stack</strong>. Learning to manage component-level state and side effects in React fundamentally changed how I approach frontend development, allowing for a highly interactive and seamless user experience.</p>
+                                    
+                                    <p style="color: #444; line-height: 1.7; margin-bottom: 1.5rem; font-size: 1.05rem;">On the backend, designing a robust RESTful API with <strong>Express.js</strong> and integrating it with a <strong>MongoDB</strong> cloud database taught me the critical importance of secure data handling. Designing efficient NoSQL schemas allowed me to seamlessly handle the complex relationships between user profiles, dynamic inventory, and order histories.</p>
+                                    
+                                    <p style="color: #444; line-height: 1.7; margin-bottom: 0; font-size: 1.05rem;">Additionally, I still utilized the <em>Controller-Service</em> architectural pattern, which proved invaluable. By keeping business logic strictly separated from route handlers, it became incredibly easy to debug issues, add new features, and ensure the entire full-stack application remained maintainable.</p>
+                                </div>
+
+                                <h3 style="margin-bottom: 1.5rem; color: #176087; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">References</h3>
+                                <ul style="list-style-type: none; padding-left: 0; color: #555; line-height: 1.8;">
+                                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-book" style="color: #176087; width: 20px;"></i> <strong>Ian Sommerville:</strong> Software Engineering (10th Edition)</li>
+                                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-link" style="color: #176087; width: 20px;"></i> <strong>MongoDB:</strong> Official Documentation</li>
+                                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-link" style="color: #176087; width: 20px;"></i> <strong>Socket.IO:</strong> Official Documentation</li>
+                                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-link" style="color: #176087; width: 20px;"></i> <strong>React:</strong> Official Documentation</li>
+                                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-link" style="color: #176087; width: 20px;"></i> <strong>Tesseract.js:</strong> Official Documentation</li>
+                                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-graduation-cap" style="color: #176087; width: 20px;"></i> <strong>Course:</strong> Software Engineering Course (25ECSC213), KLE Technological University</li>
+                                    <li style="margin-bottom: 0;"><i class="fa-solid fa-user-tie" style="color: #176087; width: 20px;"></i> <strong>Project Guide:</strong> Dr. P.G. Sunitha Hiremath</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Niket Kumar. Web Technologies Portfolio.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

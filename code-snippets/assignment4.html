@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard (React SPA)</title>
+    <!-- Load React, ReactDOM, and Babel for in-browser JSX compilation -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+            margin: 0; 
+            padding: 3rem 1rem; 
+            display: flex; 
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .dashboard { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+            width: 100%; 
+            max-width: 400px; 
+            padding: 2.5rem 2rem; 
+            text-align: center;
+            height: fit-content;
+        }
+        .dashboard h1 { 
+            color: #2c3e50; 
+            margin-top: 0; 
+            margin-bottom: 1.5rem;
+        }
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 2rem;
+        }
+        input { 
+            flex: 1;
+            padding: 10px 15px; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            outline: none;
+        }
+        input:focus { border-color: #3498db; }
+        button { 
+            padding: 10px 20px; 
+            background: #3498db; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover { background: #2980b9; }
+        .weather-info { 
+            background: #f8fafc;
+            padding: 2rem 1rem;
+            border-radius: 12px;
+        }
+        .weather-info h2 {
+            margin: 0 0 1rem 0;
+            color: #34495e;
+            font-size: 1.8rem;
+        }
+        .temp { 
+            font-size: 4rem; 
+            font-weight: bold; 
+            color: #e74c3c;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .desc { 
+            font-size: 1.2rem; 
+            color: #7f8c8d; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        function WeatherDashboard() {
+            // State using React Hooks
+            const [city, setCity] = React.useState('Hubli');
+            const [weather, setWeather] = React.useState({ temp: 32, desc: 'Sunny' });
+            const [inputVal, setInputVal] = React.useState('');
+            const [loading, setLoading] = React.useState(false);
+
+            const handleSearch = () => {
+                if(!inputVal.trim()) return;
+                
+                setLoading(true);
+                setCity(inputVal);
+                
+                // Simulate network request/API Call
+                setTimeout(() => {
+                    setWeather({
+                        temp: Math.floor(Math.random() * 15) + 20, // Random temp between 20-35
+                        desc: ['Partly Cloudy', 'Scattered Showers', 'Sunny', 'Clear Sky', 'Windy'][Math.floor(Math.random() * 5)]
+                    });
+                    setLoading(false);
+                    setInputVal('');
+                }, 600); // Simulated delay
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter') handleSearch();
+            };
+
+            return (
+                <div className="dashboard">
+                    <h1>Weather Forecast</h1>
+                    <div className="search-box">
+                        <input 
+                            type="text" 
+                            placeholder="Enter city name..." 
+                            value={inputVal}
+                            onChange={(e) => setInputVal(e.target.value)}
+                            onKeyPress={handleKeyPress}
+                        />
+                        <button onClick={handleSearch} disabled={loading}>
+                            {loading ? '...' : 'Search'}
+                        </button>
+                    </div>
+                    <div className="weather-info">
+                        <h2>{city}</h2>
+                        {loading ? (
+                            <div style={{color: '#7f8c8d', margin: '2rem 0'}}>Fetching data...</div>
+                        ) : (
+                            <React.Fragment>
+                                <div className="temp">{weather.temp}°C</div>
+                                <div className="desc">{weather.desc}</div>
+                            </React.Fragment>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<WeatherDashboard />);
+    </script>
+</body>
+</html>

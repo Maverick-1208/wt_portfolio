@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4 - Web Technologies Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <div class="logo-area">
+                <img src="images/kle.webp" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>Niket Kumar</h1>
+                    <p>Semester IV | Dept. of CSE</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="assignments.html" class="active">Assignments</a></li>
+                <li><a href="project.html">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 80px; min-height: 80vh; background-color: #dbe9f4;">
+        <section class="section">
+            <div class="container">
+                <a href="assignments.html" class="btn btn-sm btn-outline mb-4" style="margin-bottom: 2rem; display: inline-block;">&larr; Back to Assignments</a>
+                
+                <div class="assignment-detail-card">
+                    <h3 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; color: #222;">Weather Dashboard (React SPA)</h3>
+                    
+                    <h4>Description</h4>
+                    <p>The Weather Dashboard is a Single Page Application (SPA) that provides real-time weather forecasts. Users can search for specific cities and instantly receive simulated weather data, including temperature and conditions. The app emphasizes component-based architecture and dynamic state management.</p>
+
+                    <h4>Technologies Used</h4>
+                    <div style="margin-top: 0.5rem;">
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">JSX</span>
+                        <span class="tech-pill">CSS</span>
+                    </div>
+
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Interactive search functionality with simulated network requests</li>
+                        <li>Loading states to enhance user experience during data fetching</li>
+                        <li>Dynamic rendering of weather data based on user input</li>
+                        <li>Functional components leveraging React Hooks (useState)</li>
+                    </ul>
+
+                    <h4>Challenges</h4>
+                    <p>Handling asynchronous operations and managing multiple state variables simultaneously proved challenging. Ensuring the loading state correctly toggled before and after the simulated API call required a solid grasp of React's rendering cycle and event handling.</p>
+
+                    <h4>Reflection</h4>
+                    <p>This project solidified my understanding of component-driven development using React. It demonstrated how seamlessly UI can be updated based on changing state, moving away from direct DOM manipulation. It gave me practical experience in building modern, reactive single-page applications.</p>
+
+                    <div class="assignment-actions">
+                        <a href="code-snippets/assignment4.html" target="_blank" class="btn btn-sm btn-outline">Code Snippet</a>
+                        <a href="videos/assignment4_vid.mp4" target="_blank" class="btn btn-sm btn-primary">Demo Recording</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Niket Kumar Web Technologies Portfolio.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

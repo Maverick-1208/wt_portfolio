@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Blog</title>
+    <style>
+        /* Base Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-weight: 300;
+            color: #ecf0f1;
+        }
+
+        /* Main Container - Grid Layout */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Blog Posts */
+        .post {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .post-title {
+            color: #2980b9;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .post-meta {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+        .post-content {
+            margin-bottom: 1.5rem;
+        }
+        .read-more {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .read-more:hover {
+            background-color: #2980b9;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar ul li {
+            margin-bottom: 0.8rem;
+        }
+        .sidebar ul li a {
+            color: #34495e;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .sidebar ul li a:hover {
+            color: #3498db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr; /* Stack on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Blog</h1>
+        <p>Thoughts, stories, and ideas.</p>
+    </header>
+
+    <div class="container">
+        <!-- Main Content Area -->
+        <main>
+            <article class="post">
+                <h2 class="post-title">Learning HTML & CSS</h2>
+                <div class="post-meta">Posted on June 4, 2026 by Niket</div>
+                <div class="post-content">
+                    <p>Building responsive websites from scratch is a fantastic experience. I've learned how to use CSS Grid and Flexbox to make layouts that adapt to any screen size.</p>
+                    <p>The journey from basic tags to styled components is incredibly rewarding, and I can't wait to add more interactivity with JavaScript!</p>
+                </div>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+
+            <article class="post">
+                <h2 class="post-title">The Power of Grid Layouts</h2>
+                <div class="post-meta">Posted on May 20, 2026 by Niket</div>
+                <div class="post-content">
+                    <p>CSS Grid has completely changed how I approach web design. Instead of relying on float hacks or complicated frameworks, I can now define rows and columns natively in my stylesheet.</p>
+                </div>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+        </main>
+
+        <!-- Sidebar Area -->
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#">Web Development</a></li>
+                <li><a href="#">Design Tips</a></li>
+                <li><a href="#">Personal Life</a></li>
+            </ul>
+
+            <h3 style="margin-top: 2rem;">About Me</h3>
+            <p style="font-size: 0.9rem; color: #555;">Hi, I'm Niket. I'm a computer science student passionate about building things for the web.</p>
+        </aside>
+    </div>
+
+</body>
+</html>

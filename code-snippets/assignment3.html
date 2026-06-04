@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js & Express REST API Snippet</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .snippet-container {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .header h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .header p { font-size: 0.9rem; color: #ecf0f1; }
+        
+        .code-window {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 2rem;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        
+        /* Syntax highlighting simulation */
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .function { color: #dcdcaa; }
+        .variable { color: #9cdcfe; }
+        .comment { color: #6a9955; }
+        .number { color: #b5cea8; }
+    </style>
+</head>
+<body>
+
+    <div class="snippet-container">
+        <div class="header">
+            <h2>Blog / Notes REST API</h2>
+            <p>server.js - Node.js & Express Backend Implementation</p>
+        </div>
+        
+        <div class="code-window">
+<pre><code><span class="keyword">const</span> <span class="variable">express</span> = <span class="function">require</span>(<span class="string">'express'</span>);
+<span class="keyword">const</span> <span class="variable">app</span> = <span class="function">express</span>();
+<span class="keyword">const</span> <span class="variable">PORT</span> = <span class="number">3000</span>;
+
+<span class="comment">// Middleware to parse JSON bodies</span>
+<span class="variable">app</span>.<span class="function">use</span>(<span class="variable">express</span>.<span class="function">json</span>());
+
+<span class="comment">// In-memory database for demonstration</span>
+<span class="keyword">let</span> <span class="variable">notes</span> = [
+    { <span class="variable">id</span>: <span class="number">1</span>, <span class="variable">content</span>: <span class="string">"Learn Node.js"</span> },
+    { <span class="variable">id</span>: <span class="number">2</span>, <span class="variable">content</span>: <span class="string">"Build RESTful APIs"</span> }
+];
+
+<span class="comment">// GET all notes</span>
+<span class="variable">app</span>.<span class="function">get</span>(<span class="string">'/api/notes'</span>, (<span class="variable">req</span>, <span class="variable">res</span>) => {
+    <span class="variable">res</span>.<span class="function">json</span>(<span class="variable">notes</span>);
+});
+
+<span class="comment">// POST a new note</span>
+<span class="variable">app</span>.<span class="function">post</span>(<span class="string">'/api/notes'</span>, (<span class="variable">req</span>, <span class="variable">res</span>) => {
+    <span class="keyword">if</span> (!<span class="variable">req</span>.<span class="variable">body</span>.<span class="variable">content</span>) {
+        <span class="keyword">return</span> <span class="variable">res</span>.<span class="function">status</span>(<span class="number">400</span>).<span class="function">json</span>({ <span class="variable">error</span>: <span class="string">"Content is required"</span> });
+    }
+    
+    <span class="keyword">const</span> <span class="variable">newNote</span> = {
+        <span class="variable">id</span>: <span class="variable">Date</span>.<span class="function">now</span>(),
+        <span class="variable">content</span>: <span class="variable">req</span>.<span class="variable">body</span>.<span class="variable">content</span>
+    };
+    
+    <span class="variable">notes</span>.<span class="function">push</span>(<span class="variable">newNote</span>);
+    <span class="variable">res</span>.<span class="function">status</span>(<span class="number">201</span>).<span class="function">json</span>(<span class="variable">newNote</span>);
+});
+
+<span class="comment">// Start the server</span>
+<span class="variable">app</span>.<span class="function">listen</span>(<span class="variable">PORT</span>, () => {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Server running on http://localhost:${PORT}`</span>);
+});
+</code></pre>
+        </div>
+    </div>
+
+</body>
+</html>

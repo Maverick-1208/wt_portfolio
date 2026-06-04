@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 3 - Web Technologies Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <div class="logo-area">
+                <img src="images/kle.webp" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <h1>Niket Kumar</h1>
+                    <p>Semester IV | Dept. of CSE</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="assignments.html" class="active">Assignments</a></li>
+                <li><a href="project.html">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 80px; min-height: 80vh; background-color: #dbe9f4;">
+        <section class="section">
+            <div class="container">
+                <a href="assignments.html" class="btn btn-sm btn-outline mb-4" style="margin-bottom: 2rem; display: inline-block;">&larr; Back to Assignments</a>
+                
+                <div class="assignment-detail-card">
+                    <h3 style="text-align: center; margin-bottom: 2rem; font-size: 2rem; color: #222;">Blog / Notes REST API</h3>
+                    
+                    <h4>Description</h4>
+                    <p>The Blog/Notes API is a robust backend service designed to handle data operations for a blogging platform. It exposes RESTful endpoints allowing client applications to perform full CRUD (Create, Read, Update, Delete) operations on notes and user data, serving as the foundational logic layer for modern web applications.</p>
+
+                    <h4>Technologies Used</h4>
+                    <div style="margin-top: 0.5rem;">
+                        <span class="tech-pill">Node.js</span>
+                        <span class="tech-pill">Express.js</span>
+                        <span class="tech-pill">Postman</span>
+                    </div>
+
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Complete RESTful routing for Notes resource</li>
+                        <li>Custom middleware for request validation and error handling</li>
+                        <li>In-memory data structures for rapid prototyping</li>
+                        <li>Modular folder structure separating controllers and routes</li>
+                    </ul>
+
+                    <h4>Challenges</h4>
+                    <p>One of the primary challenges encountered during the development of the project was the correct implementation of API routing and middleware logic. Designing structured routes for different functionalities required a clear understanding of the request-response lifecycle. Additionally, integrating middleware for validation and control flow management introduced complexity, as incorrect sequencing often resulted in unexpected runtime errors.</p>
+
+                    <h4>Reflection</h4>
+                    <p>The project provided valuable insights into backend system design and architecture. It enhanced understanding of how routing mechanisms, middleware, and APIs work together within a server-side framework. This experience improved debugging skills and contributed to building a stronger foundation in developing scalable and maintainable backend applications.</p>
+
+                    <div class="assignment-actions">
+                        <a href="code-snippets/assignment3.html" target="_blank" class="btn btn-sm btn-outline">Code Snippet</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Niket Kumar Web Technologies Portfolio.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>
